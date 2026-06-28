@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENON Academy | أكاديمية زينون لعلوم البرمجة والأمن السيبراني</title>
+    <!-- Google Fonts for Cairo Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00ff66; /* لون الهاكر والبرمجة المميز */
+            --bg-dark: #0a0f1d;
+            --card-bg: #131c31;
+            --text-main: #ffffff;
+            --text-muted: #8fa0c4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: rgba(19, 28, 49, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 102, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 5% 80px;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(0, 255, 102, 0.05), transparent 60%);
+        }
+
+        /* Profile Image Styling */
+        .profile-container {
+            margin-bottom: 25px;
+        }
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+        }
+
+        .badge {
+            background-color: rgba(0, 255, 102, 0.1);
+            color: var(--primary-color);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 102, 0.2);
+        }
+
+        .stat-card h3 {
+            color: var(--primary-color);
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Proof/Evidence Section Styling */
+        .proof-section {
+            padding: 60px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .proof-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .proof-img-large {
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 255, 102, 0.15);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            margin: 0 auto;
+        }
+        .proof-img-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .proof-img-half {
+            width: 100%;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 255, 102, 0.15);
+        }
+
+        /* Courses Section */
+        .courses-section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            border-color: rgba(0, 255, 102, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 255, 102, 0.05);
+        }
+
+        .course-body {
+            padding: 30px;
+        }
+
+        .course-tag {
+            color: var(--primary-color);
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .course-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .course-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        /* Call To Action Buttons */
+        .btn-whatsapp {
+            background-color: #25d366; /* لون الواتساب الرسمي */
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+            transform: scale(1.02);
+        }
+
+        .hero .btn-whatsapp {
+            width: auto;
+            min-width: 250px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 5%;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            margin-top: 60px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .section-title { font-size: 26px; }
+            .proof-img-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">ZENON ACADEMY</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- صورتك الشخصية الاحترافية لدعم الهوية -->
+        <div class="profile-container">
+            <img src="/Screenshot 2026-06-28 044132.png" alt="المهندس أحمد الهادي" class="profile-img">
+        </div>
+
+        <span class="badge">المصنف رقم 32 على مستوى مصر في الأمن السيبراني 🇪🇬</span>
+        <h1>علم ابنك مهنة المستقبل مع المهندس <span style="color: #fff;">أحمد الهادي</span> <span>(ZENON)</span></h1>
+        <p>بدل تضييع الوقت في الألعاب، حوّل شغف طفلك أو ابنك الشاب لشغل حقيقي وأقوى مهارة مطلوبة في العالم بخصم واشتراك شهري رمزي متميز.</p>
+        
+        <!-- زرار الواتساب الرئيسي لفتح شات مباشر فوراً مع الرسالة المطلوبة -->
+        <a href="https://wa.me/201274983274?text=%D8%A3%D9%87%D9%84%D8%A3%20%D8%A8%D8%B4%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B2%D9%8A%D9%86%D9%88%D9%8A%D9%86%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%83%D9%85%D8%B1%D8%B3%D8%A7%D8%AA%D8%9F" target="_blank" class="btn-whatsapp">
+            تواصل معنا عبر واتساب فوراً واستفسر عن الكورسات
+        </a>
+
+        <!-- إحصائيات تزيد الثقة للعميل -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>#32</h3>
+                <p>ترتيب جمهورية مصر (TryHackMe)</p>
+            </div>
+            <div class="stat-card">
+                <h3>#1619</h3>
+                <p>الترتيب العالمي للأمن الرقمي (Top 1%)</p>
+            </div>
+            <div class="stat-card">
+                <h3>507</h3>
+                <p>غرفة تحدي برمجية مكتملة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم إثبات الترتيب العالمي والجوائز (Social Proof) -->
+    <section class="proof-section" style="background-color: rgba(19, 28, 49, 0.3);">
+        <h2 class="section-title">
+            إنجازاتنا واعتماداتنا العالمية</h2>
+            <a href="https://tryhackme.com/p/ELHADIFromBlackVTeam">يمكنك التكاد بنفسك عن طريق الضغط هنا<br>https://tryhackme.com/p/ELHADIFromBlackVTeam</a>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">نحن لا نتحدث فقط بل نثبت التميز بالترتيب والصدارة عالمياً ومحلياً على كبرى منصات الاختبار الأمنية:</p>
+        
+        <div class="proof-grid">
+            <!-- صورة الترتيب في مصر -->
+            <img src="/Screenshot 2026-06-28 044043.png" alt="ترتيب رقم 32 على مصر في السايبر سيكيورتي" class="proof-img-large">
+            
+            <!-- صورة الملف الشخصي والترتيب العالمي -->
+            <img src="/Screenshot 2026-06-28 043951.png" alt="بروفايل إلهادي من بلاك في تيم" class="proof-img-large">
+            
+            <!-- صور الشارات والجوائز من المنصة جنب إلى جنب -->
+            <div class="proof-img-row">
+                <img src="/Screenshot 2026-06-28 044209.png" alt="شارات وجوائز الأمن المعلوماتي - جزء ١" class="proof-img-half">
+                <img src="/Screenshot 2026-06-28 044231.png" alt="شارات وجوائز الأمن المعلوماتي - جزء ٢" class="proof-img-half">
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <h2 class="section-title">الكورسات المتاحة حالياً</h2>
+        
+        <div class="courses-grid">
+            <!-- كورس الـ Full-Stack -->
+            <div class="course-card">
+                <div class="course-body">
+                    <span class="course-tag">البرمجة والتطوير</span>
+                    <h3>دبلومة الـ Full-Stack الشاملة</h3>
+                    <p>تأسيس كامل وشامل للشباب والأطفال لبناء وتصميم مواقع الإنترنت والأنظمة بكود احترافي ونظيف.</p>
+                    <ul class="features-list">
+                        <li>شرح Front-end (React, HTML, CSS, JS)</li>
+                        <li>شرح Back-end وقواعد البيانات</li>
+                        <li>بناء مشاريع كاملة يضيفها الطالب لملفه</li>
+                    </ul>
+                </div>
+                <div style="padding: 0 30px 30px;">
+                    <a href="https://wa.me/201274983274?text=%D8%A3%D9%87%D9%84%D8%A3%20%D8%A8%D8%B4%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B2%D9%8A%D9%86%D9%88%D9%86%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%83%D9%85%D8%B1%D8%B3%20%D8%A7%D9%84%D9%80%20Full-Stack%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%A3%D9%83%D8%AA%D8%B1" target="_blank" class="btn-whatsapp">
+                        اشترك في كورس البرمجة
+                    </a>
+                </div>
+            </div>
+
+            <!-- كورس السايبر سيكيورتي -->
+            <div class="course-card">
+                <div class="course-body">
+                    <span class="course-tag">الأمن الرقمي</span>
+                    <h3>دورة الأمن السيبراني (Cyber Security)</h3>
+                    <p>كورس فريد ومبسط لتعليم حماية المواقع، فهم الشبكات، واكتشاف الثغرات الأمنية بأسلوب أخلاقي واحترافي.</p>
+                    <ul class="features-list">
+                        <li>فحص واكتشاف ثغرات المواقع</li>
+                        <li>حماية البيانات الشخصية والأنظمة</li>
+                        <li>تأهيل مميز مبني على مناهج عالمية</li>
+                    </ul>
+                </div>
+                <div style="padding: 0 30px 30px;">
+                    <a href="https://wa.me/201274983274?text=%D8%A3%D9%87%D9%84%D8%A3%20%D8%A8%D8%B4%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B2%D9%8A%D9%86%D9%88%D9%86%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%83%D9%85%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B3%D8%A7%D9%8A%D8%A8%D8%B1%20%D8%B3%D9%8A%D9%83%D9%8A%D9%8fully%20%D9%88%D8%B2%D9%8Application%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84" target="_blank" class="btn-whatsapp">
+                        اشترك في كورس السايبر
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>جميع الحقوق محفوظة © ٢٠٢٦ - أكاديمية المهندس زينون لتكنولوجيا المعلومات</p>
+    </footer>
+
+</body>
+</html>
